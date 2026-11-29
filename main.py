@@ -1,12 +1,13 @@
 import airline
 import reports
+import simulation
 
 
 # Prints all the menu options from the Week 1 plan.
 def show_menu():
     print("1. View Flights")
     print("2. Book Passenger")
-    print("3. Cancel a Booking")
+    print("3. Run Cancellation Simulation")
     print("4. Add Flight")
     print("5. Booking Report")
     print("6. Charts")
@@ -31,7 +32,7 @@ def main():
         elif choice == "6":
             reports.make_charts(airline.flights, airline.bookings)
         elif choice == "3":
-            print("Coming soon\n")
+            simulation.run_simulation()
         elif choice == "7":
             airline.save_flights()
             airline.save_bookings()
