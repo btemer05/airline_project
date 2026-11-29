@@ -4,6 +4,7 @@
 # The choice being tested is how many tickets to sell for a 40-seat plane.
 
 import random
+import matplotlib.pyplot as plt
 
 SEATS = 40                  # seats on every plane (10 first class + 30 economy)
 MIN_CANCEL_RATE = 0.00      # lowest chance that a passenger cancels on a flight
@@ -82,3 +83,18 @@ def run_simulation():
         print(f"That earns about ${results[best]['revenue']:,.2f} per flight and leaves "
               f"{results[best]['empty']:.2f} seats empty on average.")
     print()
+
+    # Chart the average revenue for each ticket level
+    revenues = []
+    for result in results:
+        revenues.append(result["revenue"])
+
+    plt.figure()
+    plt.plot(TICKET_OPTIONS, revenues, marker="o")
+    plt.title("Average Revenue per Flight by Tickets Sold")
+    plt.xlabel("Tickets sold for a 40-seat flight")
+    plt.ylabel("Average revenue per flight ($)")
+    plt.xticks(TICKET_OPTIONS)
+    plt.savefig("simulation_results.png")
+    print("Chart saved as simulation_results.png.\n")
+    plt.show()
