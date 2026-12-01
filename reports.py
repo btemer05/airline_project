@@ -70,7 +70,7 @@ def make_charts(flights, bookings):
 
     plt.figure()
     plt.bar(codes, amounts)
-    plt.title("Total Revenue by Flight")
+    plt.title("Total Revenue by Flight, All Recorded Bookings")
     plt.xlabel("Flight (destination)")
     plt.ylabel("Revenue ($)")
     plt.savefig("revenue_by_flight.png")
@@ -84,9 +84,9 @@ def make_charts(flights, bookings):
 
     plt.figure()
     plt.bar(codes, empty)
-    plt.title("Empty Seats by Flight")
+    plt.title("Empty Seats by Flight (40 seats per plane)")
     plt.xlabel("Flight (destination)")
-    plt.ylabel("Empty seats")
+    plt.ylabel("Empty seats (out of 40)")
     plt.savefig("empty_seats_by_flight.png")
 
     print("Charts saved as revenue_by_flight.png and empty_seats_by_flight.png.\n")

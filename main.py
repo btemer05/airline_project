@@ -3,8 +3,9 @@ import reports
 import simulation
 
 
-# Prints all the menu options from the Week 1 plan.
+# Prints the app title and all the menu options.
 def show_menu():
+    print("\n=== Summit Air Flight Booking ===")
     print("1. View Flights")
     print("2. Book Passenger")
     print("3. Run Cancellation Simulation")
@@ -20,7 +21,7 @@ def main():
     airline.load_flights()
     while True:
         show_menu()
-        choice = input("Enter your choice: ").strip()
+        choice = input("Enter a number from 1 to 7: ").strip()
         if choice == "1":
             airline.view_flights()
         elif choice == "2":
@@ -39,8 +40,7 @@ def main():
             print("Data saved. Exiting the program.")
             break
         else:
-            print("Invalid choice. Please enter a number from 1 to 7.\n")
+            print("Invalid choice. Please type a number from 1 to 7.")
 
 
-if __name__ == "__main__":
-    main()
+main()

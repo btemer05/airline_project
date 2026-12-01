@@ -6,6 +6,7 @@ FLIGHTS_FILE = "flights.csv"
 BOOKINGS_FILE = "bookings.csv"
 FIRST_SEATS = 10
 ECON_SEATS = 30
+MAX_PRICE = 2000.00   # highest ticket price the app will accept
 
 
 # Reads flights.csv into the flights dictionary, converting numbers from text.
@@ -64,15 +65,15 @@ def view_flights():
     print()
 
 
-# Asks for a price and keeps asking until the user types a valid positive number.
+# Asks for a price and keeps asking until the user types a number from 1 to 2000.
 def get_price(prompt):
     while True:
         text = input(prompt).strip()
         if text.replace(".", "", 1).isdigit():
             price = float(text)
-            if price > 0:
+            if price >= 1 and price <= MAX_PRICE:
                 return price
-            print("Price must be more than 0.")
+            print(f"Price must be between $1 and ${MAX_PRICE:,.0f}.")
         else:
             print("Please enter a number, like 149.00.")
 
@@ -80,19 +81,19 @@ def get_price(prompt):
 # Adds a new flight, or updates the prices if the destination already exists.
 def add_flight():
     dest = input("Enter the destination airport code (e.g., DEN, SEA): ").strip().upper()
-    if dest == "":
-        print("You must enter a code.")
+    if len(dest) != 3 or not dest.isalpha():
+        print("The airport code must be exactly 3 letters, like DEN.\n")
         return
 
     if dest in flights:
         print(f"{dest} already exists. Updating its prices.")
-        flights[dest]["first_price"] = get_price("New first class price: ")
-        flights[dest]["econ_price"] = get_price("New economy price: ")
+        flights[dest]["first_price"] = get_price("New first class price (for example 289.00): ")
+        flights[dest]["econ_price"] = get_price("New economy price (for example 149.00): ")
         print(f"{dest} prices updated.")
     else:
         print(f"{dest} is a new flight.")
-        first = get_price("First class price: ")
-        econ = get_price("Economy price: ")
+        first = get_price("First class price (for example 289.00): ")
+        econ = get_price("Economy price (for example 149.00): ")
         flights[dest] = {
             "first_price": first,
             "econ_price": econ,
@@ -104,12 +105,12 @@ def add_flight():
 
 # Books a passenger: checks the input, raises the booked count, and records the booking.
 def book_passenger():
-    code = input("Flight (destination code): ").strip().upper()
+    code = input("Flight (3-letter destination code, like DEN): ").strip().upper()
     if code not in flights:
-        print("That flight does not exist.\n")
+        print(f"Flight {code} does not exist. Choose option 1 to see the flights.\n")
         return
 
-    name = input("Passenger name: ").strip()
+    name = input("Passenger name: ").strip().title()
     if name == "":
         print("You must enter a name.\n")
         return
@@ -125,15 +126,17 @@ def book_passenger():
             return
         fare = flights[code]["first_price"]
         flights[code]["first_booked"] += 1
+        seats_left = FIRST_SEATS - flights[code]["first_booked"]
     elif seat_class == "economy":
         if flights[code]["econ_booked"] >= ECON_SEATS:
             print("Economy is full on that flight.\n")
             return
         fare = flights[code]["econ_price"]
         flights[code]["econ_booked"] += 1
+        seats_left = ECON_SEATS - flights[code]["econ_booked"]
     else:
         print("Seat class must be first or economy.\n")
         return
 
     bookings.append({"flight": code, "passenger": name, "seat_class": seat_class, "fare": fare})
-    print(f"Booked {name} on {code} in {seat_class} for ${fare:.2f}.\n")
+    print(f"Booked {name} on {code} in {seat_class} for ${fare:.2f}. {seats_left} {seat_class} seats left.\n")
