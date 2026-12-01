@@ -1,31 +1,49 @@
 # Summit Air Flight Booking App
 
 ## Business Problem
-Summit Air is a small regional airline flying out of Missoula. Every plane
-holds 40 passengers: 10 first class seats and 30 economy seats. Staff track
-bookings in a spreadsheet and cannot easily see how full each flight is or
-how much money cancellations cost. This app lets an agent view flights, book
-and cancel seats, and add new flights.
+
+Summit Air is a small regional airline flying out of Missoula. Every plane holds 40 passengers: 10 first class seats and 30 economy seats. Staff track bookings in a spreadsheet and cannot easily see how full each flight is or how much money cancellations cost. This app lets an agent view flights, book passengers, add new flights, and see reports and charts.
 
 ## Business Question
+
 How many seats go empty, and how much revenue do we lose, when passengers cancel?
 
 ## How to Run
-1. Open the project folder in VS Code
-2. Run `main.py`
-3. Choose an option from the menu
+
+1. Clone the repository:
+
+   ```
+   git clone https://github.com/btemer05/airline_project.git
+   cd airline_project
+   ```
+
+2. Install the library this app uses:
+
+   ```
+   pip install matplotlib
+   ```
+
+3. Run the app (use `python3` on a Mac):
+
+   ```
+   python main.py
+   ```
+
+4. Choose an option from the menu. Choose 7 to save and exit.
 
 ## Menu Options
-1. View flights
-2. Book a passenger
-3. Run cancellation simulation
-4. Add a new flight
-5. Booking report
-6. Charts
-7. Save and exit
+
+1. View Flights - shows every flight, its prices, and the seats left in each class
+2. Book Passenger - books a passenger on a flight in first class or economy
+3. Run Cancellation Simulation - tests how many tickets to sell and saves a chart
+4. Add Flight - adds a new flight, or updates the prices of an existing one
+5. Booking Report - prints the number of bookings, revenue, and the top flight
+6. Charts - saves and shows the revenue and empty seats charts
+7. Save and Exit - saves all data to the CSV files and closes the app
 
 ## Files
-- `main.py` - runs the menu loop and shows the menu
+
+- `main.py` - shows the menu and runs the menu loop
 - `airline.py` - loads, saves, views, adds, and books flights and bookings
 - `reports.py` - builds the revenue totals, the text report, and the charts
 - `simulation.py` - simulates flights with random cancellations and recommends how many tickets to sell
@@ -39,11 +57,11 @@ How many seats go empty, and how much revenue do we lose, when passengers cancel
 
 ![Total revenue by flight](revenue_by_flight.png)
 
-BOS earns the most revenue from the bookings recorded so far, which shows where our money comes from.
+This chart shows the owner that BOS earns the most revenue, while KAH and ATH earn the least.
 
 ![Empty seats by flight](empty_seats_by_flight.png)
 
-BOS and KAH have the most empty seats, so those flights are where we lose the most possible revenue.
+This chart shows the owner that ATH and KAH have the most empty seats, so those flights lose the most possible revenue.
 
 ## Simulation
 
@@ -62,4 +80,5 @@ BOS and KAH have the most empty seats, so those flights are where we lose the mo
 **Assumption:** Every ticket sells for the same average fare of $180, and passengers cancel independently of each other. These numbers are estimates, so real results could differ.
 
 ## Author
+
 Bennet Temer
