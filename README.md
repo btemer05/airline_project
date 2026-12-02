@@ -2,7 +2,7 @@
 
 ## Business Problem
 
-Summit Air is a small regional airline flying out of Missoula. Every plane holds 40 passengers: 10 first class seats and 30 economy seats. Staff track bookings in a spreadsheet and cannot easily see how full each flight is or how much money cancellations cost. This app lets an agent view flights, book passengers, add new flights, and see reports and charts.
+Summit Air is a small regional airline flying out of Missoula. Every plane holds 40 passengers: 10 first class seats and 30 economy seats. Summit Air has no workable sales front end. Agents sell seats through a spreadsheet, so they cannot quickly see availability, book a passenger, or track revenue. This app gives agents a simple front end to view flights, book passengers, add new flights, and see reports and charts.
 
 ## Business Question
 
